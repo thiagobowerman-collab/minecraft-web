@@ -37,7 +37,11 @@ body.game-mode .game-shell{width:100%;min-height:100vh;max-width:none;margin:0;b
 .menu-section-heading{display:flex;align-items:end;justify-content:space-between;margin:32px 1px 15px}
 .menu-section-heading .section-kicker{color:#8fa58c;margin-bottom:6px}.menu-section-heading h2{font:600 22px 'Space Grotesk',sans-serif;letter-spacing:-.5px;margin:0;color:#f1f3e9}
 .edition-label{font-size:8px;letter-spacing:1.5px;color:#849783;border:1px solid #ffffff1d;padding:7px 9px;border-radius:4px}
-.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
 .menu-card{min-height:104px;display:flex;align-items:center;gap:16px;text-align:left;padding:17px 19px;border:1px solid #ffffff1c;border-radius:10px;background:#ffffff08;color:#eff3e8;cursor:pointer;transition:transform .17s,border-color .17s,background .17s}
 .menu-card:hover{transform:translateY(-2px);border-color:#9bbd7b88;background:#ffffff11}.card-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;position:relative;border-radius:9px;background:#2b4834;border:1px solid #ffffff12}
 .card-text{display:flex;flex-direction:column;gap:5px;flex:1}.card-text strong{font:600 16px 'Space Grotesk',sans-serif}.card-text small{font-size:11px;color:#9dac9a;line-height:1.4}.card-arrow{font-size:19px;color:#8eac79;opacity:.8}
