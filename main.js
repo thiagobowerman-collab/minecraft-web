@@ -21,26 +21,24 @@ const AUTH_EMAIL_SUFFIX = "@accounts.blockworld.invalid";
 let mode = "login";
 let busy = false;
 
-function toAuthEmail(username) {
+function authEmail(username) {
   return username.trim().toLowerCase() + AUTH_EMAIL_SUFFIX;
 }
 
-function showNotice(message, type = "success") {
-  const notice = $("#message");
-  if (!notice) return;
-  notice.textContent = message;
-  notice.className = type === "error" ? "error" : "";
-  notice.hidden = false;
+function notice(message, error = false) {
+  const element = $("#message");
+  if (!element) return;
+  element.textContent = message;
+  element.className = error ? "error" : "";
+  element.hidden = false;
 }
 
 function setMode(nextMode) {
   mode = nextMode;
   const registering = mode === "register";
 
-  document.querySelectorAll(".tab").forEach((button) => {
-    const active = button.dataset.mode === mode;
-    button.classList.toggle("selected", active);
-    button.setAttribute("aria-pressed", String(active));
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle("selected", button.dataset.mode === mode);
   });
 
   $("#eyebrow").textContent = registering
@@ -55,9 +53,9 @@ function setMode(nextMode) {
     ? "Elegí un nombre para tu próxima aventura."
     : "Ingresá tus datos para continuar.";
 
-  $("#submit").innerHTML = registering
-    ? "Crear cuenta <b>↗</b>"
-    : "Entrar <b>↗</b>";
+  $("#submit").textContent = registering
+    ? "Crear cuenta"
+    : "Entrar";
 
   $("#confirm-wrap").hidden = !registering;
   $("#confirm").required = registering;
@@ -80,7 +78,7 @@ function restoreForm() {
 
 function renderProfile(profile) {
   const username = String(profile.username || "Jugador");
-  const skinId = String(profile.skinId || "classic");
+  const skin = String(profile.skinId || "classic");
 
   formBox.innerHTML = `
     <section class="profile-view">
@@ -95,13 +93,12 @@ function renderProfile(profile) {
         <span class="profile-swatch"></span>
         <div>
           <strong>Skin actual</strong>
-          <small>Clásica · ${skinId}</small>
+          <small>Clásica · ${skin}</small>
         </div>
       </div>
 
       <p class="profile-note">
         Tu perfil está guardado en tu cuenta.
-        No compartas tu contraseña.
       </p>
 
       <div id="message" role="status" hidden></div>
@@ -114,8 +111,8 @@ function renderProfile(profile) {
 }
 
 async function getOrCreateProfile(user, preferredUsername = "") {
-  const profileRef = doc(db, "players", user.uid);
-  const snapshot = await getDoc(profileRef);
+  const reference = doc(db, "players", user.uid);
+  const snapshot = await getDoc(reference);
 
   if (snapshot.exists()) {
     return snapshot.data();
@@ -127,24 +124,18 @@ async function getOrCreateProfile(user, preferredUsername = "") {
     throw new Error("Identificador interno incorrecto.");
   }
 
-  const usernameFromAuth = email.slice(
-    0,
-    -AUTH_EMAIL_SUFFIX.length
-  );
-
-  const username = preferredUsername || usernameFromAuth;
+  const username = preferredUsername ||
+    email.slice(0, -AUTH_EMAIL_SUFFIX.length);
 
   if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
     throw new Error("Nombre de usuario no válido.");
   }
 
-  const profile = {
+  await setDoc(reference, {
     username,
     skinId: "classic",
     createdAt: serverTimestamp()
-  };
-
-  await setDoc(profileRef, profile);
+  });
 
   return {
     username,
@@ -186,11 +177,11 @@ function friendlyError(error) {
       return "Firestore no está disponible temporalmente.";
 
     default:
-      return error?.message || "No se pudo completar la operación.";
+      return "No se pudo completar la operación. Revisemos el error.";
   }
 }
 
-document.addEventListener("click", async (event) => {
+document.addEventListener("click", async event => {
   const modeButton = event.target.closest("[data-mode]");
 
   if (modeButton) {
@@ -198,9 +189,7 @@ document.addEventListener("click", async (event) => {
     return;
   }
 
-  const logoutButton = event.target.closest(
-    '[data-action="logout"]'
-  );
+  const logoutButton = event.target.closest('[data-action="logout"]');
 
   if (!logoutButton || busy) return;
 
@@ -210,16 +199,16 @@ document.addEventListener("click", async (event) => {
   try {
     await signOut(auth);
     restoreForm();
-    showNotice("Sesión cerrada correctamente.");
+    notice("Sesión cerrada correctamente.");
   } catch (error) {
-    showNotice(friendlyError(error), "error");
+    notice(friendlyError(error), true);
     logoutButton.disabled = false;
   } finally {
     busy = false;
   }
 });
 
-document.addEventListener("submit", async (event) => {
+document.addEventListener("submit", async event => {
   if (event.target.id !== "auth-form") return;
 
   event.preventDefault();
@@ -231,46 +220,38 @@ document.addEventListener("submit", async (event) => {
   const registering = mode === "register";
 
   if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
-    showNotice(
-      "Usá entre 3 y 20 caracteres: letras, números o guion bajo.",
-      "error"
-    );
+    notice("Usá entre 3 y 20 caracteres: letras, números o guion bajo.", true);
     return;
   }
 
   if (password.length < 8) {
-    showNotice(
-      "La contraseña debe tener al menos 8 caracteres.",
-      "error"
-    );
+    notice("La contraseña debe tener al menos 8 caracteres.", true);
     return;
   }
 
   if (registering && password !== $("#confirm").value) {
-    showNotice("Las contraseñas no coinciden.", "error");
+    notice("Las contraseñas no coinciden.", true);
     return;
   }
 
   busy = true;
 
-  const submitButton = $("#submit");
-  submitButton.disabled = true;
-  submitButton.textContent = registering
+  const button = $("#submit");
+  button.disabled = true;
+  button.textContent = registering
     ? "Creando cuenta..."
     : "Iniciando sesión...";
 
   try {
-    const authEmail = toAuthEmail(username);
-
     const credentials = registering
       ? await createUserWithEmailAndPassword(
           auth,
-          authEmail,
+          authEmail(username),
           password
         )
       : await signInWithEmailAndPassword(
           auth,
-          authEmail,
+          authEmail(username),
           password
         );
 
@@ -281,7 +262,7 @@ document.addEventListener("submit", async (event) => {
 
     renderProfile(profile);
 
-    showNotice(
+    notice(
       registering
         ? "¡Cuenta creada correctamente! Tu perfil ya está guardado."
         : "¡Bienvenido de nuevo! Iniciaste sesión correctamente."
@@ -293,17 +274,16 @@ document.addEventListener("submit", async (event) => {
     }
 
     restoreForm();
-    showNotice(friendlyError(error), "error");
+    notice(friendlyError(error), true);
 
   } finally {
     busy = false;
-
-    const button = $("#submit");
-    if (button) button.disabled = false;
+    const currentButton = $("#submit");
+    if (currentButton) currentButton.disabled = false;
   }
 });
 
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, async user => {
   if (busy) return;
 
   if (!user) {
@@ -316,12 +296,10 @@ onAuthStateChanged(auth, async (user) => {
   try {
     const profile = await getOrCreateProfile(user);
     renderProfile(profile);
-
   } catch (error) {
     await signOut(auth).catch(() => {});
     restoreForm();
-    showNotice(friendlyError(error), "error");
-
+    notice(friendlyError(error), true);
   } finally {
     busy = false;
   }
