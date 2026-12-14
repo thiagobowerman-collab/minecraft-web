@@ -1,18 +1,41 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1c3022">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c3022">
 <title>BlockWorld</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="menu-styles.css?v=3">
+<link rel="stylesheet" href="game-styles.css?v=1">
 </head>
-<body><main class="shell">
-<section class="visual"><div class="brand"><span class="mark">▦</span> BLOCK<span>WORLD</span></div><div class="intro"><small>TU MUNDO. TUS REGLAS.</small><h1>Construí algo<br><i>extraordinario.</i></h1><p>Explorá, construí y compartí mundos hechos de bloques.</p></div><div class="scene"><div class="sun"></div><div class="peak p1"></div><div class="peak p2"></div><div class="land"></div><div class="tree t1"></div><div class="tree t2"></div></div><footer>UN UNIVERSO DE POSIBILIDADES</footer></section>
-<section class="access"><div class="mobile-brand brand"><span class="mark">▦</span> BLOCK<span>WORLD</span></div><div class="formbox"><nav><button class="tab selected" data-mode="login">Iniciar sesión</button><button class="tab" data-mode="register">Crear cuenta</button></nav>
-<header><small id="eyebrow">QUÉ BUENO VERTE DE NUEVO</small><h2 id="heading">Entrá a tu mundo.</h2><p id="subtitle">Ingresá tus datos para continuar.</p></header>
-<div id="message" role="status" hidden></div>
-<form id="auth-form" novalidate><label>Nombre de usuario<input id="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Ej. Constructor123" required></label><small class="hint">Entre 3 y 20 caracteres. Letras, números y guion bajo.</small>
-<label id="confirm-wrap" hidden>Confirmar contraseña<input id="confirm" type="password" autocomplete="new-password" placeholder="Repetí tu contraseña"></label>
-<label>Contraseña<input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required></label>
-<button class="submit" type="submit" id="submit">Entrar <b>↗</b></button></form>
-<p class="switch" id="switch">¿Todavía no tenés cuenta? <button type="button" data-mode="register">Registrate</button></p><p class="security">▣ Tu contraseña no se guarda en esta pantalla.</p></div><footer class="bottom">BLOCKWORLD　•　PROYECTO EN DESARROLLO</footer></section></main><script type="module" src="main.js"></script></body></html>
+<body>
+<main class="shell">
+<section class="visual">
+  <div class="brand"><span class="mark">▦</span> BLOCK<span>WORLD</span></div>
+  <div class="intro"><small>TU MUNDO. TUS REGLAS.</small><h1>Construí algo<br><i>extraordinario.</i></h1><p>Explorá, construí y compartí mundos hechos de bloques.</p></div>
+  <div class="scene"><div class="sun"></div><div class="peak p1"></div><div class="peak p2"></div><div class="land"></div><div class="tree t1"></div><div class="tree t2"></div></div>
+  <footer>UN UNIVERSO DE POSIBILIDADES</footer>
+</section>
+<section class="access">
+  <div class="mobile-brand brand"><span class="mark">▦</span> BLOCK<span>WORLD</span></div>
+  <div class="formbox">
+    <nav><button class="tab selected" data-mode="login">Iniciar sesión</button><button class="tab" data-mode="register">Crear cuenta</button></nav>
+    <header><small id="eyebrow">QUÉ BUENO VERTE DE NUEVO</small><h2 id="heading">Entrá a tu mundo.</h2><p id="subtitle">Ingresá tus datos para continuar.</p></header>
+    <div id="message" role="status" hidden></div>
+    <form id="auth-form" novalidate>
+      <label>Nombre de usuario<input id="username" autocomplete="username" minlength="3" maxlength="20" placeholder="Ej. Constructor123" required></label>
+      <small class="hint">Entre 3 y 20 caracteres. Letras, números y guion bajo.</small>
+      <label id="confirm-wrap" hidden>Confirmar contraseña<input id="confirm" type="password" autocomplete="new-password" placeholder="Repetí tu contraseña"></label>
+      <label>Contraseña<input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required></label>
+      <button class="submit" type="submit" id="submit">Entrar <b>↗</b></button>
+    </form>
+    <p class="switch" id="switch">¿Todavía no tenés cuenta? <button type="button" data-mode="register">Registrate</button></p>
+    <p class="security">▣ Tu contraseña no se guarda en esta pantalla.</p>
+  </div>
+  <footer class="bottom">BLOCKWORLD　•　PROYECTO EN DESARROLLO</footer>
+</section>
+</main>
+<script type="module" src="main.js?v=2"></script>
+</body>
+</html>
