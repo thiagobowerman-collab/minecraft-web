@@ -100,3 +100,26 @@
   .world-create-form{padding:18px 14px}
   .create-world-submit{width:100%}
 }
+
+
+/* Barra rapida de nueve espacios y texturas de bloques */
+.bw-hotbar {
+  max-width: calc(100% - 14px);
+  gap: 4px;
+  box-sizing: border-box;
+}
+.bw-hotbar button {
+  width: clamp(28px, 4.5vw, 43px) !important;
+  height: clamp(32px, 4.5vw, 43px) !important;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.bw-block-swatch { width: 23px; height: 23px; }
+.bw-block-swatch.leaves { background: #4d873b; box-shadow: inset 4px 4px #70a64b, inset -4px -4px #356d30; }
+.bw-block-swatch.sand { background: #d6c47d; box-shadow: inset 4px 4px #eee0a2, inset -4px -4px #b9a663; }
+.bw-block-swatch.gravel { background: #99958a; box-shadow: inset 4px 4px #c3bdae, inset -4px -4px #77746c; }
+.bw-block-swatch.planks { background: repeating-linear-gradient(0deg, #9c7040 0 5px, #c2955b 5px 9px); }
+.bw-block-swatch.cobble { background: #777d7c; box-shadow: inset 4px 4px #9da09a, inset -4px -4px #555c5b; }
+.bw-world-canvas { cursor: grab; }
+.bw-world-canvas:active { cursor: grabbing; }
+.bw-start-card small { display: block; line-height: 1.55; }
