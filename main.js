@@ -14,7 +14,7 @@ import {
   updateDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { startWorldGame } from "./game-engine.js";
+import { startWorldGame } from "./game-engine.js?v=3";
 
 const $ = selector => document.querySelector(selector);
 const appShell = $(".shell");
